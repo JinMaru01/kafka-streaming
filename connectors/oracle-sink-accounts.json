@@ -1,0 +1,36 @@
+{
+  "name": "oracle-sink-accounts",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+
+    "topics": "src.public.accounts",
+
+    "connection.url": "jdbc:oracle:thin:@oracle:1521/XEPDB1",
+    "connection.user": "kafka",
+    "connection.password": "kafka",
+
+    "auto.create": "true",
+    "auto.evolve": "true",
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+    "pk.mode": "record_key",
+    "pk.fields": "account_id",
+    "table.name.format": "ACCOUNTS",
+    "quote.sql.identifiers": "never",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.deadletterqueue.topic.name": "dlq.oracle-sink-accounts",
+    "errors.deadletterqueue.topic.replication.factor": "1",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}

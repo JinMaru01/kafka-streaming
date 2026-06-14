@@ -1,0 +1,26 @@
+{
+  "name": "oracle-sink-py",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+
+    "topics": "py.customers",
+
+    "connection.url": "jdbc:oracle:thin:@oracle:1521/XEPDB1",
+    "connection.user": "kafka",
+    "connection.password": "kafka",
+
+    "auto.create": "true",
+    "auto.evolve": "true",
+    "insert.mode": "upsert",
+
+    "pk.mode": "record_value",
+    "pk.fields": "id",
+    "table.name.format": "PY_CUSTOMERS",
+    "quote.sql.identifiers": "never",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}

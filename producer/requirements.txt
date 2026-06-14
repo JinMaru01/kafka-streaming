@@ -1,0 +1,9 @@
+# kafka-python 2.0.2 breaks on Python 3.12+ (kafka.vendor.six.moves removed);
+# 3.x supports modern Python.
+kafka-python>=3.0.0
+
+# Postgres driver for insert_postgres.py (CDC source-side inserts)
+psycopg2-binary>=2.9.9
+
+# HTTP client for stream_model_perf.py (reads the FastAPI streaming response)
+requests>=2.31

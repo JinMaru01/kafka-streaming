@@ -1,0 +1,29 @@
+{
+  "name": "oracle-sink-model",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+
+    "topics": "model.performance",
+
+    "connection.url": "jdbc:oracle:thin:@oracle:1521/XEPDB1",
+    "connection.user": "kafka",
+    "connection.password": "kafka",
+
+    "auto.create": "true",
+    "auto.evolve": "true",
+    "insert.mode": "insert",
+    "pk.mode": "none",
+    "table.name.format": "MODEL_PERFORMANCE",
+    "quote.sql.identifiers": "never",
+
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.deadletterqueue.topic.name": "dlq.oracle-sink-model",
+    "errors.deadletterqueue.topic.replication.factor": "1",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true"
+  }
+}
